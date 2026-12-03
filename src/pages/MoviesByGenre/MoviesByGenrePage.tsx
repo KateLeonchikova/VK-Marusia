@@ -1,11 +1,13 @@
 import styles from "./MoviesByGenrePage.module.scss";
-import { useCallback, useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Api from "../../api/api";
 import { Movies } from "../../models";
 import { Link } from "react-router-dom";
 import { CardMovie } from "../../components/CardMovie/CardMovie";
 import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
 import { Button } from "../../components/Button/Button";
+
+const VISIBLE_STEP = 10;
 
 interface MoviesProps {
   initialMovies: Movies;
@@ -14,18 +16,29 @@ interface MoviesProps {
 
 export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
   const [movies, setMovies] = useState<Movies>(initialMovies);
-  const [visibleMovies, setVisibleMovies] = useState<Movies>(
-    movies.slice(0, 10)
-  );
+  const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [hasMoreMovies, setHasMoreMovies] = useState(true);
+  const [hasMoreMovies, setHasMoreMovies] = useState(initialMovies.length > 0);
+  const [loadError, setLoadError] = useState(false);
   const [showScrollUpButton, setShowScrollUpButton] = useState(false);
+  const pendingScroll = useRef(false);
 
-  const loadMoreMovies = useCallback(async () => {
+  const visibleMovies = movies.slice(0, visibleCount);
+  const canRevealLocal = visibleCount < movies.length;
+
+  const handleShowMore = async () => {
+    if (canRevealLocal) {
+      pendingScroll.current = true;
+      setLoadError(false);
+      setVisibleCount((count) => Math.min(count + VISIBLE_STEP, movies.length));
+      return;
+    }
+
     if (isLoading || !hasMoreMovies) return;
 
     setIsLoading(true);
+    setLoadError(false);
 
     try {
       const nextPage = currentPage + 1;
@@ -34,36 +47,22 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
       if (newMovies.length === 0) {
         setHasMoreMovies(false);
       } else {
+        pendingScroll.current = true;
         setMovies((prevMovies) => [...prevMovies, ...newMovies]);
-
-        setVisibleMovies((prevVisible) => [
-          ...prevVisible,
-          ...newMovies.slice(0, 10),
-        ]);
-
+        setVisibleCount((count) => count + VISIBLE_STEP);
         setCurrentPage(nextPage);
       }
-    } catch (error) {
-      console.error("Ошибка при загрузке фильмов:", error);
+    } catch {
+      setLoadError(true);
     } finally {
       setIsLoading(false);
     }
-  }, [currentPage, genre, isLoading, hasMoreMovies]);
-
-  const handleShowMore = useCallback(() => {
-    const nextVisibleMovies = movies.slice(
-      visibleMovies.length,
-      visibleMovies.length + 10
-    );
-
-    if (nextVisibleMovies.length < 10 && hasMoreMovies) {
-      loadMoreMovies();
-    }
-
-    setVisibleMovies((prevVisible) => [...prevVisible, ...nextVisibleMovies]);
-  }, [movies, visibleMovies, hasMoreMovies, loadMoreMovies, isLoading]);
+  };
 
   useEffect(() => {
+    if (!pendingScroll.current) return;
+    pendingScroll.current = false;
+
     const scrollToUpdatedPosition = () => {
       const footerHeight = 200;
       const documentHeight = document.documentElement.scrollHeight;
@@ -76,7 +75,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
     };
 
     requestAnimationFrame(scrollToUpdatedPosition);
-  }, [visibleMovies]);
+  }, [visibleCount]);
 
   const handleScrollUp = () => {
     window.scrollTo({
@@ -114,7 +113,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
         </Link>
         <ul className={styles.genre__list}>
           {visibleMovies.map((movie) => (
-            <li key={movie.id} className={styles.genre__item}>
+            <li key={movie.id}>
               <Link
                 to={`/movie/${movie.id}`}
                 className="movie__link"
@@ -126,13 +125,17 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
           ))}
         </ul>
 
-        {hasMoreMovies && (
+        {(canRevealLocal || hasMoreMovies) && (
           <Button
             text={isLoading ? "Загрузка..." : "Показать ещё"}
             onClick={handleShowMore}
             disabled={isLoading}
             aria-label="Показать еще фильмы этого жанра"
           />
+        )}
+
+        {loadError && (
+          <p className={styles.genre__error}>Не удалось загрузить фильмы</p>
         )}
 
         {showScrollUpButton && (

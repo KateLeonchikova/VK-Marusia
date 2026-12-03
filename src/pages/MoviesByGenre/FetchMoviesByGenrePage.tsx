@@ -24,7 +24,11 @@ const FetchMoviesByGenrePage = () => {
 
     case "success":
       return (
-        <MoviesByGenrePage initialMovies={moviesQuery.data} genre={genre} />
+        <MoviesByGenrePage
+          key={genre}
+          initialMovies={moviesQuery.data}
+          genre={genre}
+        />
       );
 
     case "error":
