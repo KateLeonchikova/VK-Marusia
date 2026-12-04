@@ -1,7 +1,6 @@
 import Api from "../../../api/api";
 import { Favorites } from "./Favorites";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../../api/queryClient";
 import { Loader } from "../../../components/Loader/Loader";
 import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
 
@@ -20,8 +19,7 @@ export const FetchFavorites = ({ favoriteIds }: FavoritesProps) => {
     {
       queryFn: fetchMovies,
       queryKey: ["favorites", favoriteIds],
-    },
-    queryClient
+    }
   );
 
   switch (favoritesQuery.status) {

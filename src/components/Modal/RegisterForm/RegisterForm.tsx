@@ -78,8 +78,7 @@ export const RegisterForm = ({
           setServerError("Произошла ошибка при регистрации");
         }
       },
-    },
-    queryClient
+    }
   );
 
   return (

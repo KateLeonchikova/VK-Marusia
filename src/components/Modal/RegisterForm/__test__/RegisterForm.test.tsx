@@ -1,6 +1,8 @@
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { RegisterForm } from "../RegisterForm";
+import { queryClient } from "../../../../api/queryClient";
 
 const fillRegisterForm = (
   email: string,
@@ -30,7 +32,11 @@ const fillRegisterForm = (
 
 describe("RegisterForm", () => {
   beforeEach(() => {
-    render(<RegisterForm handleRegistrationSuccess={() => {}} />);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <RegisterForm handleRegistrationSuccess={() => {}} />
+      </QueryClientProvider>
+    );
   });
 
   it("renders form and submits with valid input", async () => {

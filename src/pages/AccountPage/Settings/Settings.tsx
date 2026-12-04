@@ -4,8 +4,10 @@ import EmailLogo from "../../../assets/icons/email.svg?react";
 import { User } from "../../../models";
 import { getInitials } from "../../../utils/getInitials";
 import { Button } from "../../../components/Button/Button";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthModal } from "../../../components/Modal/AuthModal/AuthModalContext";
+import { queryClient } from "../../../api/queryClient";
 import { capitalizeFirstLetter } from "../../../utils/capitalizeFirstLetter";
 
 interface SettingsProps {
@@ -15,14 +17,21 @@ interface SettingsProps {
 export const Settings = ({ data }: SettingsProps) => {
   const { setUserName } = useAuthModal();
   const navigate = useNavigate();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    setLogoutError(false);
+
     try {
-      Api.logoutUser();
+      await Api.logoutUser();
+      queryClient.removeQueries({ queryKey: ["user"] });
       setUserName(null);
       navigate("/");
-    } catch (error) {
-      console.error("Ошибка при разлогировании:", error);
+    } catch {
+      setLogoutError(true);
+      setIsLoggingOut(false);
     }
   };
 
@@ -50,7 +59,14 @@ export const Settings = ({ data }: SettingsProps) => {
           </div>
         </li>
       </ul>
-      <Button text="Выйти из аккаунта" onClick={handleLogout} />
+      <Button
+        text={isLoggingOut ? "Выход..." : "Выйти из аккаунта"}
+        onClick={handleLogout}
+        disabled={isLoggingOut}
+      />
+      {logoutError && (
+        <p className={styles.settings__error}>Не удалось выйти из аккаунта</p>
+      )}
     </div>
   );
 };

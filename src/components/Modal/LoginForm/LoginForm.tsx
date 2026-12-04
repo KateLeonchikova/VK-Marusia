@@ -50,8 +50,7 @@ export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
       onError: (error) => {
         setServerError(error.message);
       },
-    },
-    queryClient
+    }
   );
 
   const handleInputChange = () => {

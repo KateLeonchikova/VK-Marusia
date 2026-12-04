@@ -1,7 +1,6 @@
 import styles from "./Top10.module.scss";
 import Api from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../../api/queryClient";
 import { Top10 } from "./Top10";
 import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
 
@@ -10,8 +9,7 @@ export const FetchTop10 = () => {
     {
       queryFn: () => Api.getTop10(),
       queryKey: ["top10"],
-    },
-    queryClient
+    }
   );
 
   switch (top10Query.status) {

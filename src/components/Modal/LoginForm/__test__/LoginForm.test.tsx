@@ -1,6 +1,8 @@
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { LoginForm } from "../LoginForm";
+import { queryClient } from "../../../../api/queryClient";
 
 const fillLoginForm = (email: string, password: string) => {
   const emailInput = screen.getByPlaceholderText("Электронная почта");
@@ -15,7 +17,11 @@ const fillLoginForm = (email: string, password: string) => {
 
 describe("LoginForm", () => {
   beforeEach(() => {
-    render(<LoginForm handleLoginSuccess={() => {}} />);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <LoginForm handleLoginSuccess={() => {}} />
+      </QueryClientProvider>
+    );
   });
 
   it("renders form and submits with valid input", async () => {

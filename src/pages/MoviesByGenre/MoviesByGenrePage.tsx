@@ -141,7 +141,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
         {showScrollUpButton && (
           <div className={styles.genre__btn_up}>
             <Button
-              text="Back to Top"
+              text="Наверх"
               type="grey"
               onClick={handleScrollUp}
               aria-label="Вернуться на верх страницы"

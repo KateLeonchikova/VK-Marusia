@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AccountPage } from "./AccountPage";
-import { queryClient } from "../../api/queryClient";
 import { UnauthorizedError } from "../../api/auth/fetchUser";
 import { useAuthModal } from "../../components/Modal/AuthModal/AuthModalContext";
 import { Loader } from "../../components/Loader/Loader";
@@ -18,8 +17,7 @@ const FetchAccountPage = () => {
       queryKey: ["user"],
       retry: (failureCount, error) =>
         !(error instanceof UnauthorizedError) && failureCount < 3,
-    },
-    queryClient
+    }
   );
 
   useEffect(() => {

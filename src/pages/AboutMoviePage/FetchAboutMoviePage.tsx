@@ -1,7 +1,6 @@
 import Api from "../../api/api";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
-import { queryClient } from "../../api/queryClient";
 import { AboutMoviePage } from "./AboutMoviePage";
 import { Loader } from "../../components/Loader/Loader";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
@@ -13,8 +12,7 @@ const FetchAboutMoviePage = () => {
     {
       queryFn: () => Api.getMovieById(Number(movieId)),
       queryKey: ["movie", movieId],
-    },
-    queryClient
+    }
   );
 
   switch (aboutMovieQuery.status) {
