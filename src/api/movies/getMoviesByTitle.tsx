@@ -1,9 +1,15 @@
 import { Movies } from "../../models";
 import { BASE_URL } from "../config";
 
-export const getMoviesByTitle = async (title: string): Promise<Movies> => {
+export const getMoviesByTitle = async (
+  title: string,
+  signal?: AbortSignal
+): Promise<Movies> => {
   try {
-    const response = await fetch(`${BASE_URL}/movie?title=${title}`);
+    const response = await fetch(
+      `${BASE_URL}/movie?title=${encodeURIComponent(title)}`,
+      { signal }
+    );
 
     if (!response.ok) {
       throw new Error(`Ошибка при загрузке: ${response.status}`);
