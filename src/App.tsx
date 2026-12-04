@@ -1,17 +1,17 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AuthModalProvider } from "./components/Modal/AuthModal/AuthModalContext";
 import { AuthModal } from "./components/Modal/AuthModal/AuthModal";
 import { Loader } from "./components/Loader/Loader";
+import FetchGenresPage from "./pages/GenresPage/FetchGenresPage";
 import "./styles/main.scss";
 
 const LazyMainPage = lazy(() => import("./pages/MainPage/MainPage"));
 const LazyAboutMoviePage = lazy(
   () => import("./pages/AboutMoviePage/FetchAboutMoviePage")
 );
-const LazyGenresPage = lazy(() => import("./pages/GenresPage/FetchGenresPage"));
 const LazyMoviesByGenrePage = lazy(
   () => import("./pages/MoviesByGenre/FetchMoviesByGenrePage")
 );
@@ -22,9 +22,20 @@ const LazyNotFoundPage = lazy(
   () => import("./pages/NotFoundPage/NotFoundPage")
 );
 
+const ScrollToTop = () => {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname, search]);
+
+  return null;
+};
+
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AuthModalProvider>
         <AuthModal />
         <Header />
@@ -32,8 +43,8 @@ const App = () => {
           <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/" element={<LazyMainPage />} />
+              <Route path="/movie/genres" element={<FetchGenresPage />} />
               <Route path="/movie/:movieId" element={<LazyAboutMoviePage />} />
-              <Route path="/movie/genres" element={<LazyGenresPage />} />
               <Route path="/movie" element={<LazyMoviesByGenrePage />} />
               <Route path="/account" element={<LazyAccountPage />} />
               <Route path="*" element={<LazyNotFoundPage />} />

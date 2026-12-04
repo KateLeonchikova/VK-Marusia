@@ -42,9 +42,9 @@ export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
     {
       mutationFn: loginUserWrapper,
       onSuccess: async () => {
-        queryClient.invalidateQueries({ queryKey: ["users", "me"] });
         setServerError(null);
         const user = await Api.fetchUser();
+        queryClient.setQueryData(["user"], user);
         handleLoginSuccess(user.name);
       },
       onError: (error) => {
