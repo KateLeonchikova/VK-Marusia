@@ -18,6 +18,9 @@ const LazyMoviesByGenrePage = lazy(
 const LazyAccountPage = lazy(
   () => import("./pages/AccountPage/FetchAccountPage")
 );
+const LazyNotFoundPage = lazy(
+  () => import("./pages/NotFoundPage/NotFoundPage")
+);
 
 const App = () => {
   return (
@@ -33,6 +36,7 @@ const App = () => {
               <Route path="/movie/genres" element={<LazyGenresPage />} />
               <Route path="/movie" element={<LazyMoviesByGenrePage />} />
               <Route path="/account" element={<LazyAccountPage />} />
+              <Route path="*" element={<LazyNotFoundPage />} />
             </Routes>
           </Suspense>
         </main>
