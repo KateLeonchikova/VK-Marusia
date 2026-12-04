@@ -24,13 +24,11 @@ export const MovieInfo = ({ movie, size = "big" }: MovieInfoInterface) => {
   return (
     <div
       className={`${styles.movie__info} ${
-        size ? styles[`movie__info_${size}`] : ""
+        size === "small" ? styles.movie__info_small : ""
       }`}
     >
       <span
-        className={`${styles.movie__rating} ${
-          styles[`movie__rating_${rating}`]
-        }`}
+        className={`${styles.movie__rating} ${style[`movie__rating_${rating}`]}`}
       >
         {movie.tmdbRating}
       </span>
