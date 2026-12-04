@@ -2,7 +2,6 @@ import Api from "../../api/api";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { MoviesByGenrePage } from "./MoviesByGenrePage";
-import { queryClient } from "../../api/queryClient";
 import { Loader } from "../../components/Loader/Loader";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 
@@ -14,8 +13,7 @@ const FetchMoviesByGenrePage = () => {
     {
       queryFn: () => Api.getMoviesByGenre(genre, 1),
       queryKey: ["moviesByGenre", genre],
-    },
-    queryClient
+    }
   );
 
   switch (moviesQuery.status) {
@@ -24,7 +22,11 @@ const FetchMoviesByGenrePage = () => {
 
     case "success":
       return (
-        <MoviesByGenrePage initialMovies={moviesQuery.data} genre={genre} />
+        <MoviesByGenrePage
+          key={genre}
+          initialMovies={moviesQuery.data}
+          genre={genre}
+        />
       );
 
     case "error":

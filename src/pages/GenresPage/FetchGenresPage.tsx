@@ -1,6 +1,5 @@
 import Api from "../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../api/queryClient";
 import { GenresPage } from "./GenresPage";
 import { Loader } from "../../components/Loader/Loader";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
@@ -10,8 +9,7 @@ const FetchGenrePage = () => {
     {
       queryFn: () => Api.getGenres(),
       queryKey: ["genres"],
-    },
-    queryClient
+    }
   );
 
   switch (genresQuery.status) {

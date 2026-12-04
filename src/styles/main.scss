@@ -54,6 +54,7 @@ body {
     ),
     linear-gradient(180deg, #000 0%, rgba(39, 36, 36, 1) 100%);
   color: $white;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .container {
@@ -81,6 +82,20 @@ main {
   line-height: 133%;
   color: $white;
   cursor: pointer;
+}
+
+button.tab__link {
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  font-family: inherit;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: transparent;
+  }
 }
 
 .nav__link::after,

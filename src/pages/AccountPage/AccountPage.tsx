@@ -28,7 +28,7 @@ export const AccountPage = ({ account }: AccountPageProps) => {
         <nav>
           <ul className={styles.account__list}>
             <li>
-              <a
+              <button
                 className={`tab__link ${
                   activeTab === "favorites" ? "active" : ""
                 }`}
@@ -37,20 +37,19 @@ export const AccountPage = ({ account }: AccountPageProps) => {
                 <span className={styles.account__icon}>{favoriteLogo}</span>
                 <span className={styles.tab__text}>Избранные фильмы</span>
                 <span className={styles.tab__text_short}>Избранное</span>
-              </a>
+              </button>
             </li>
             <li>
-              <a
+              <button
                 className={`tab__link ${
                   activeTab === "settings" ? "active" : ""
                 }`}
                 onClick={() => handleTabChange("settings")}
-                data-short-label="Избранное"
               >
                 <span className={styles.account__icon}>{userLogo}</span>
                 <span className={styles.tab__text}>Настройка аккаунта</span>
                 <span className={styles.tab__text_short}>Настройки</span>
-              </a>
+              </button>
             </li>
           </ul>
         </nav>

@@ -1,7 +1,6 @@
 import styles from "./RandomMovie.module.scss";
 import Api from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../../api/queryClient";
 import { RandomMovie } from "./RandomMovie";
 import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
 
@@ -10,8 +9,7 @@ export const FetchRandomMovie = () => {
     {
       queryFn: () => Api.getRandomMovie(),
       queryKey: ["random"],
-    },
-    queryClient
+    }
   );
 
   switch (randomMovieQuery.status) {

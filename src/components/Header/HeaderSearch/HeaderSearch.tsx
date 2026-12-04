@@ -7,16 +7,48 @@ import SearchBtnIcon from "../../../assets/icons/search-white.svg?react";
 import CloseIcon from "../../../assets/icons/close.svg?react";
 import { DropdownItem } from "../../DropdownItem/DropdownItem";
 import { Movies } from "../../../models";
-import React, {
-  useMemo,
-  useState,
-  useCallback,
-  useEffect,
-  useRef,
-} from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import ReactModal from "react-modal";
 
 ReactModal.setAppElement("#root");
+
+interface SearchResultsProps {
+  className: string;
+  isLoading: boolean;
+  movies: Movies;
+  onMovieClick: () => void;
+}
+
+const SearchResults = ({
+  className,
+  isLoading,
+  movies,
+  onMovieClick,
+}: SearchResultsProps) => {
+  return (
+    <ul className={className}>
+      {isLoading && <li className={styles.search__loading}>Загрузка...</li>}
+      {!isLoading && movies.length === 0 && (
+        <li className={styles["search__no-results"]}>
+          По вашему запросу ничего не найдено :(
+        </li>
+      )}
+      {!isLoading &&
+        movies.map((movie) => (
+          <li key={movie.id}>
+            <Link
+              to={`/movie/${movie.id}`}
+              className="search__link"
+              aria-label={`Перейти к информации о фильме ${movie.title}`}
+              onClick={onMovieClick}
+            >
+              <DropdownItem data={movie} />
+            </Link>
+          </li>
+        ))}
+    </ul>
+  );
+};
 
 export const HeaderSearch = React.memo(() => {
   const searchIcon = useMemo(() => <SearchIcon />, []);
@@ -33,34 +65,48 @@ export const HeaderSearch = React.memo(() => {
     setIsTyping(true);
   };
 
-  const fetchMovies = useCallback(async (searchTerm: string) => {
-    try {
-      setIsLoading(true);
-      const result = await Api.getMoviesByTitle(searchTerm);
-      setMovies(result.slice(0, 5));
-    } catch (error) {
-      console.error("Ошибка при загрузке фильмов:", error);
-    } finally {
+  useEffect(() => {
+    const query = searchParam.trim();
+
+    if (!query) {
+      setIsVisible(false);
+      setMovies([]);
       setIsLoading(false);
       setIsTyping(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (searchParam.trim()) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
+      return;
     }
 
-    const debounceTimeout = setTimeout(() => {
-      if (searchParam.length > 0) {
-        fetchMovies(searchParam.trim());
+    setIsVisible(true);
+
+    const controller = new AbortController();
+    const debounceTimeout = setTimeout(async () => {
+      setIsLoading(true);
+
+      try {
+        const result = await Api.getMoviesByTitle(query, controller.signal);
+        if (controller.signal.aborted) return;
+
+        setMovies(result.slice(0, 5));
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+
+        setMovies([]);
+        console.error("Ошибка при загрузке фильмов:", error);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+          setIsTyping(false);
+        }
       }
     }, 500);
 
-    return () => clearTimeout(debounceTimeout);
-  }, [searchParam, fetchMovies]);
+    return () => {
+      clearTimeout(debounceTimeout);
+      controller.abort();
+    };
+  }, [searchParam]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -136,27 +182,12 @@ export const HeaderSearch = React.memo(() => {
       )}
 
       {isVisible && !isTyping && (
-        <ul className={styles.search__dropdown}>
-          {isLoading && <li className={styles.search__loading}>Загрузка...</li>}
-          {!isLoading && movies.length === 0 && (
-            <li className={styles["search__no-results"]}>
-              По вашему запросу ничего не найдено :(
-            </li>
-          )}
-          {!isLoading &&
-            movies.map((movie) => (
-              <li key={movie.id}>
-                <Link
-                  to={`/movie/${movie.id}`}
-                  className="search__link"
-                  aria-label={`Перейти к информации о фильме ${movie.title}`}
-                  onClick={() => handleMovieClick()}
-                >
-                  <DropdownItem data={movie} />
-                </Link>
-              </li>
-            ))}
-        </ul>
+        <SearchResults
+          className={styles.search__dropdown}
+          isLoading={isLoading}
+          movies={movies}
+          onMovieClick={handleMovieClick}
+        />
       )}
 
       <ReactModal
@@ -185,29 +216,12 @@ export const HeaderSearch = React.memo(() => {
             <CloseIcon />
           </button>
           {isVisible && !isTyping && (
-            <ul className={styles.search__dropdown_new}>
-              {isLoading && (
-                <li className={styles.search__loading}>Загрузка...</li>
-              )}
-              {!isLoading && movies.length === 0 && (
-                <li className={styles["search__no-results"]}>
-                  По вашему запросу ничего не найдено :(
-                </li>
-              )}
-              {!isLoading &&
-                movies.map((movie) => (
-                  <li key={movie.id}>
-                    <Link
-                      to={`/movie/${movie.id}`}
-                      className="search__link"
-                      aria-label={`Перейти к информации о фильме ${movie.title}`}
-                      onClick={() => handleMovieClick()}
-                    >
-                      <DropdownItem data={movie} />
-                    </Link>
-                  </li>
-                ))}
-            </ul>
+            <SearchResults
+              className={styles.search__dropdown_new}
+              isLoading={isLoading}
+              movies={movies}
+              onMovieClick={handleMovieClick}
+            />
           )}
         </div>
       </ReactModal>

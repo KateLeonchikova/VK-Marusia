@@ -38,7 +38,7 @@ describe("AccountPage", () => {
     expect(screen.getByTestId("favorites")).toBeInTheDocument();
     expect(screen.getByText("Favorite Movies: 1, 2, 3")).toBeInTheDocument();
 
-    const favoritesTab = screen.getByText("Избранные фильмы").closest("a");
+    const favoritesTab = screen.getByText("Избранные фильмы").closest("button");
     expect(favoritesTab).toHaveClass("active");
   });
 
@@ -49,7 +49,7 @@ describe("AccountPage", () => {
     expect(screen.getByTestId("settings")).toBeInTheDocument();
     expect(screen.getByText("Settings for: John")).toBeInTheDocument();
 
-    expect(settingsTab.closest("a")).toHaveClass("active");
+    expect(settingsTab.closest("button")).toHaveClass("active");
   });
 
   it("switches back to favorites tab when clicked", () => {
@@ -59,6 +59,6 @@ describe("AccountPage", () => {
     expect(screen.getByTestId("favorites")).toBeInTheDocument();
     expect(screen.getByText("Favorite Movies: 1, 2, 3")).toBeInTheDocument();
 
-    expect(favoritesTab.closest("a")).toHaveClass("active");
+    expect(favoritesTab.closest("button")).toHaveClass("active");
   });
 });

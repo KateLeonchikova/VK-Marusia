@@ -37,8 +37,7 @@ export const MovieWrapper = ({
       queryFn: () => Api.fetchUser(),
       queryKey: ["user"],
       enabled: !!userName,
-    },
-    queryClient
+    }
   );
 
   const addFavoriteMutation = useMutation(
@@ -47,8 +46,7 @@ export const MovieWrapper = ({
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["user"] });
       },
-    },
-    queryClient
+    }
   );
 
   const removeFavoriteMutation = useMutation(
@@ -57,8 +55,7 @@ export const MovieWrapper = ({
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["user"] });
       },
-    },
-    queryClient
+    }
   );
 
   const isFavorite = accountQuery.data?.favorites.includes(`${movie.id}`);

@@ -3,6 +3,7 @@ declare const classNames: {
   readonly genre__container: "genre__container";
   readonly genre__title: "genre__title";
   readonly genre__list: "genre__list";
+  readonly genre__error: "genre__error";
   readonly genre__btn_up: "genre__btn_up";
 };
 export = classNames;

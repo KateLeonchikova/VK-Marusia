@@ -2,7 +2,9 @@ import "@testing-library/jest-dom";
 import { BrowserRouter, useParams } from "react-router-dom";
 import { AuthModalProvider } from "../../../components/Modal/AuthModal/AuthModalContext";
 import { render, screen } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { AboutMoviePage } from "../AboutMoviePage";
+import { queryClient } from "../../../api/queryClient";
 import { IMovie } from "../../../models/Movie";
 
 jest.mock("react-router-dom", () => ({
@@ -35,9 +37,11 @@ const incompleteMockMovie: Partial<IMovie> = {
 const renderComponent = (movie: IMovie) => {
   return render(
     <BrowserRouter>
-      <AuthModalProvider>
-        <AboutMoviePage movie={movie} />
-      </AuthModalProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthModalProvider>
+          <AboutMoviePage movie={movie} />
+        </AuthModalProvider>
+      </QueryClientProvider>
     </BrowserRouter>
   );
 };
