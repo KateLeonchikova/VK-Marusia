@@ -19,11 +19,11 @@
 }
 
 .movie__plot {
-  margin-bottom: 60px;
+  margin-bottom: 36px;
   font-weight: 400;
-  font-size: 24px;
-  line-height: 133%;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .movie__poster {
@@ -36,7 +36,7 @@
   padding: 30px;
   height: 552px;
   width: 680px;
-  border-radius: 16px;
+  border-radius: 20px;
   text-align: center;
   background-color: $grey;
   overflow: hidden;
@@ -95,7 +95,7 @@
   }
 
   .movie__plot {
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 

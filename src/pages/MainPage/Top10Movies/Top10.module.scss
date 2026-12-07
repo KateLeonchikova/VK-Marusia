@@ -73,9 +73,9 @@
     overflow-x: auto;
     overflow-y: hidden;
     scroll-behavior: smooth;
-    padding-top: 12px;
+    padding-top: 20px;
     padding-left: 12px;
-    padding-bottom: 12px;
+    padding-bottom: 40px;
     width: calc(100% + 30px);
     scrollbar-width: none;
   }
@@ -83,11 +83,17 @@
   .top10__list {
     display: flex;
     gap: 40px;
+    width: max-content;
+    padding-right: 30px;
   }
 }
 
 @media (max-width: 576px) {
   .top10__content {
     width: calc(100% + 20px);
+  }
+
+  .top10__list {
+    padding-right: 20px;
   }
 }

@@ -57,8 +57,10 @@ export const HeaderSearch = React.memo(() => {
   const { t } = useTranslation();
   const searchIcon = useMemo(() => <SearchIcon />, []);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const searchParamRef = useRef("");
 
   const [searchParam, setSearchParam] = useState("");
+  searchParamRef.current = searchParam;
   const [movies, setMovies] = useState<Movies>([]);
   const [isVisible, setIsVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -114,12 +116,16 @@ export const HeaderSearch = React.memo(() => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsVisible(false);
+      const target = event.target as Node;
+      if (!searchParamRef.current) return;
+      if (dropdownRef.current?.contains(target)) return;
+      if (document.querySelector(".ReactModal__Content")?.contains(target)) {
+        return;
       }
+
+      setSearchParam("");
+      setMovies([]);
+      setIsVisible(false);
     };
 
     document.addEventListener("click", handleClickOutside);
@@ -137,26 +143,34 @@ export const HeaderSearch = React.memo(() => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const handleMovieClick = () => {
-    setSearchParam("");
-    setIsVisible(false);
-    closeSearch();
-  };
-
-  const handleClearSearch = () => {
+  const resetSearch = () => {
     setSearchParam("");
     setMovies([]);
     setIsVisible(false);
   };
 
-  const [isSearchActive, setIsSearchActive] = useState(false);
-
-  const toggleSearch = () => {
-    setIsSearchActive((prev) => !prev);
+  const handleMovieClick = () => {
+    closeSearch();
   };
+
+  const handleClearSearch = () => {
+    resetSearch();
+  };
+
+  const [isSearchActive, setIsSearchActive] = useState(false);
 
   const closeSearch = () => {
     setIsSearchActive(false);
+    resetSearch();
+  };
+
+  const toggleSearch = () => {
+    if (isSearchActive) {
+      closeSearch();
+      return;
+    }
+
+    setIsSearchActive(true);
   };
 
   return (
@@ -196,7 +210,7 @@ export const HeaderSearch = React.memo(() => {
 
       <ReactModal
         isOpen={isSearchActive}
-        onRequestClose={toggleSearch}
+        onRequestClose={closeSearch}
         className={styles["modal-search"]}
         overlayClassName="overlay overlay__search"
         shouldCloseOnOverlayClick={true}
