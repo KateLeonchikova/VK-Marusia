@@ -7,16 +7,15 @@ import PasswordIcon from "../../../assets/icons/password.svg?react";
 import { Button } from "../../Button/Button";
 import Api from "../../../api/api";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { queryClient } from "../../../api/queryClient";
 
-const LoginUserScheme = z.object({
-  email: z.string().email("Некорректный формат email"),
-  password: z.string().min(8, "Длина пароля должна быть не менее 8 символов"),
-});
-
-type LoginUserForm = z.infer<typeof LoginUserScheme>;
+type LoginUserForm = {
+  email: string;
+  password: string;
+};
 
 const loginUserWrapper = (data: LoginUserForm) => {
   return Api.loginUser(data.email, data.password);
@@ -27,14 +26,23 @@ interface LoginFormProps {
 }
 
 export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
+  const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
+  const loginSchema = useMemo(
+    () =>
+      z.object({
+        email: z.string().email(t("validation.email")),
+        password: z.string().min(8, t("validation.passwordMin")),
+      }),
+    [t]
+  );
 
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<LoginUserForm>({
-    resolver: zodResolver(LoginUserScheme),
+    resolver: zodResolver(loginSchema),
     mode: "onSubmit",
   });
 
@@ -68,7 +76,7 @@ export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
         serverError={serverError}
       >
         <input
-          placeholder="Электронная почта"
+          placeholder={t("common.email")}
           {...register("email")}
           onChange={(e) => {
             register("email").onChange(e);
@@ -84,7 +92,7 @@ export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
       >
         <input
           type="password"
-          placeholder="Пароль"
+          placeholder={t("common.password")}
           {...register("password")}
           onChange={(e) => {
             register("password").onChange(e);
@@ -93,7 +101,7 @@ export const LoginForm = ({ handleLoginSuccess }: LoginFormProps) => {
         />
       </FormField>
 
-      <Button text="Войти" isLoading={loginMutation.isPending} />
+      <Button text={t("common.login")} isLoading={loginMutation.isPending} />
 
       {serverError && <div className={styles.login__error}>{serverError}</div>}
     </form>

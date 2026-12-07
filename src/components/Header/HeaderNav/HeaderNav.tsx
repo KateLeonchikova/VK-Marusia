@@ -2,31 +2,34 @@ import styles from "./HeaderNav.module.scss";
 import React from "react";
 import GenresIcon from "../../../assets/icons/genres.svg?react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export const HeaderNav = React.memo(
   ({ isActive }: { isActive: (path: string) => boolean }) => {
+    const { t } = useTranslation();
+
     return (
       <nav className={styles.header__nav}>
         <Link
           className={`nav__link ${isActive("/") ? "active" : ""}`}
           to={`/`}
-          aria-label="Перейти на главную страницу"
+          aria-label={t("common.goHome")}
         >
-          Главная
+          {t("common.home")}
         </Link>
         <Link
           className={`nav__link ${isActive("/movie/genres") ? "active" : ""}`}
           to={`/movie/genres`}
-          aria-label="Перейти на страницу со списком жанров"
+          aria-label={t("common.goGenres")}
         >
-          Жанры
+          {t("common.genres")}
         </Link>
         <Link
           className={`nav__link_small ${
             isActive("/movie/genres") ? "active" : ""
           }`}
           to={`/movie/genres`}
-          aria-label="Перейти на страницу со списком жанров"
+          aria-label={t("common.goGenres")}
         >
           <GenresIcon />
         </Link>

@@ -15,6 +15,50 @@
     }
   }
 
+  &__progress {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    z-index: 1000000;
+    height: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -12px;
+      bottom: -12px;
+    }
+  }
+
+  &__progress_played {
+    position: relative;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $blue, $pink);
+    box-shadow: 0 0 12px rgba(220, 93, 252, 0.75);
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: $white;
+      transform: translate(50%, -50%);
+      box-shadow: 0 0 0 5px rgba(220, 93, 252, 0.45);
+    }
+  }
+
   &__overlay_layer {
     position: absolute;
     top: 0;

@@ -22,6 +22,18 @@
   fill: $black;
 }
 
+.logo__word {
+  color: $white;
+  font-family: "Play", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.logo__word_black {
+  color: $black;
+}
+
 @media (max-width: 576px) {
   .logo__small .logo__icon {
     width: 13px;
@@ -31,5 +43,9 @@
   .logo__small .logo__text {
     width: 57px;
     height: 13px;
+  }
+
+  .logo__small .logo__word {
+    font-size: 16px;
   }
 }

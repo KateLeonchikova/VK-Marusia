@@ -1,0 +1,124 @@
+{
+  "common": {
+    "brand": "marusia",
+    "loading": "Loading...",
+    "loadingState": "Loading",
+    "posterUnavailable": "Poster unavailable",
+    "unexpectedError": "Something went wrong :(",
+    "retry": "Try again",
+    "login": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "aboutMovie": "About the movie",
+    "home": "Home",
+    "toHome": "Home",
+    "genres": "Genres",
+    "goHome": "Go to the home page",
+    "goGenres": "Go to the genres page",
+    "goMovie": "Go to {{title}}",
+    "goGenreMovies": "Go to {{genre}} movies",
+    "serverError": "Internal server error. Try again later.",
+    "unknownSupport": "Unknown error. Please contact support.",
+    "runtimeHours": "{{hours}}&nbsp;h {{minutes}}&nbsp;min",
+    "runtimeMinutes": "{{minutes}}&nbsp;min"
+  },
+  "header": {
+    "search": "Search",
+    "searchEmpty": "Nothing found for your search :(",
+    "clearSearch": "Clear search",
+    "closeSearch": "Close search",
+    "account": "Go to your account",
+    "openAuth": "Open the login window"
+  },
+  "footer": {
+    "vk": "Visit our VK page",
+    "youtube": "Visit our YouTube channel",
+    "ok": "Visit our Odnoklassniki page",
+    "telegram": "Visit our Telegram channel"
+  },
+  "genres": {
+    "title": "Movie genres"
+  },
+  "moviesByGenre": {
+    "showMore": "Show more",
+    "showMoreAria": "Show more movies in this genre",
+    "loadFailed": "Couldn't load movies",
+    "toTop": "Back to top",
+    "toTopAria": "Back to the top of the page"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "account": {
+    "title": "My account",
+    "favorites": "Favorite movies",
+    "favoritesShort": "Favorites",
+    "settings": "Account settings",
+    "settingsShort": "Settings",
+    "fullName": "Full name",
+    "logout": "Log out",
+    "loggingOut": "Logging out...",
+    "logoutFailed": "Couldn't log out",
+    "removeFavorite": "Remove movie from favorites"
+  },
+  "movie": {
+    "trailer": "Trailer",
+    "trailerAria": "Watch the trailer",
+    "detailsAria": "Go to movie details",
+    "favoriteAria": "Add movie to favorites",
+    "refreshAria": "Show another random movie",
+    "videoUnavailable": "Video unavailable :(",
+    "closeTrailer": "Close the trailer"
+  },
+  "about": {
+    "language": "Original language",
+    "budget": "Budget",
+    "revenue": "Revenue",
+    "director": "Director",
+    "production": "Production",
+    "awards": "Awards",
+    "noData": "data unavailable",
+    "directorMissing": "not specified",
+    "productionMissing": "not specified",
+    "awardsMissing": "no information"
+  },
+  "top10": {
+    "title": "Top 10 movies"
+  },
+  "auth": {
+    "register": "Sign up",
+    "havePassword": "I already have a password",
+    "close": "Close the form",
+    "name": "First name",
+    "surname": "Last name",
+    "confirmPassword": "Confirm password",
+    "createAccount": "Create account",
+    "successTitle": "Registration complete",
+    "successText": "Use your email to log in",
+    "loginAria": "Log in with your email",
+    "registerRedirect": "Registration successful! Redirecting...",
+    "registerFailed": "Registration failed",
+    "loginFailed": "Login failed",
+    "badCredentials": "Incorrect email or password",
+    "badForm": "Invalid data. Check the form.",
+    "userExists": "This user already exists."
+  },
+  "validation": {
+    "email": "Invalid email format",
+    "passwordMin": "Password must be at least 8 characters",
+    "invalidChars": "Invalid characters",
+    "nameMax": "First name must be at most 20 characters",
+    "surnameMax": "Last name must be at most 20 characters",
+    "passwordMatch": "Passwords must match"
+  },
+  "api": {
+    "loadFailed": "Failed to load: {{status}}",
+    "favoritesFailed": "Failed to load favorite movies",
+    "deleteFailed": "Failed to delete: {{status}}",
+    "addFavoriteFailed": "Failed to add to favorites: {{status}}",
+    "profileFailed": "Failed to load profile: {{status}}",
+    "sessionFailed": "Failed to end the session: {{status}}",
+    "logoutUnknown": "Unknown logout error.",
+    "loginUnknown": "Unknown login error."
+  }
+}

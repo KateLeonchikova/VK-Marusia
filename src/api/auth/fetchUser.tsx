@@ -1,9 +1,10 @@
 import { User } from "../../models";
 import { BASE_URL } from "../config";
+import i18n from "../../i18n";
 
 export class UnauthorizedError extends Error {
   constructor() {
-    super("Ошибка при получении данных: 401");
+    super(i18n.t("api.profileFailed", { status: 401 }));
     this.name = "UnauthorizedError";
   }
 }
@@ -19,7 +20,7 @@ export const fetchUser = async (): Promise<User> => {
     }
 
     if (!response.ok) {
-      throw new Error(`Ошибка при получении данных: ${response.status}`);
+      throw new Error(i18n.t("api.profileFailed", { status: response.status }));
     }
 
     const data = await response.json();

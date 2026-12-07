@@ -1,5 +1,6 @@
 import { Movies } from "../../models";
 import { BASE_URL } from "../config";
+import i18n from "../../i18n";
 
 export const getFavorites = async (): Promise<Movies> => {
   try {
@@ -8,7 +9,7 @@ export const getFavorites = async (): Promise<Movies> => {
     });
 
     if (!response.ok) {
-      throw new Error("Ошибка при получении избранных фильмов");
+      throw new Error(i18n.t("api.favoritesFailed"));
     }
 
     const data = response.json();
