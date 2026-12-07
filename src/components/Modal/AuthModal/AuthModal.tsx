@@ -6,10 +6,12 @@ import { LoginForm } from "../LoginForm/LoginForm";
 import { RegisterForm } from "../RegisterForm/RegisterForm";
 import { Logo } from "../../Logo/Logo";
 import { SuccessForm } from "../SuccessForm/SuccessForm";
+import { useTranslation } from "react-i18next";
 
 ReactModal.setAppElement("#root");
 
 export const AuthModal = () => {
+  const { t } = useTranslation();
   const { isVisible, hideModal, setUserName } = useAuthModal();
   const [authType, setAuthType] = useState<string>("auth");
   const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
@@ -62,7 +64,7 @@ export const AuthModal = () => {
         <button
           className={styles.modal__close}
           onClick={hideModal}
-          aria-label="Закрыть форму"
+          aria-label={t("auth.close")}
         >
           ×
         </button>
@@ -82,7 +84,7 @@ export const AuthModal = () => {
         <div className={styles.modal__form_info}>
           {!isSuccess && (
             <button className={styles.modal__form_btn} onClick={handleClick}>
-              {authType === "auth" ? "Регистрация" : "У меня есть пароль"}
+              {authType === "auth" ? t("auth.register") : t("auth.havePassword")}
             </button>
           )}
         </div>

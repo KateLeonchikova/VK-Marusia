@@ -7,8 +7,10 @@ import { HeaderLogo } from "./HeaderLogo/HeaderLogo";
 import { HeaderNav } from "./HeaderNav/HeaderNav";
 import { HeaderSearch } from "./HeaderSearch/HeaderSearch";
 import UserLogo from "../../assets/icons/setting.svg?react";
+import { useTranslation } from "react-i18next";
 
 const Header = () => {
+  const { t, i18n } = useTranslation();
   const { userName, showModal } = useAuthModal();
   const location = useLocation();
 
@@ -21,6 +23,25 @@ const Header = () => {
         <HeaderNav isActive={isActive} />
         <HeaderSearch />
 
+        <div className={styles.header__lang}>
+          <button
+            className={`${styles.header__lang_btn} ${
+              i18n.language === "ru" ? styles.header__lang_btn_active : ""
+            }`}
+            onClick={() => i18n.changeLanguage("ru")}
+          >
+            RU
+          </button>
+          <button
+            className={`${styles.header__lang_btn} ${
+              i18n.language === "en" ? styles.header__lang_btn_active : ""
+            }`}
+            onClick={() => i18n.changeLanguage("en")}
+          >
+            EN
+          </button>
+        </div>
+
         {userName ? (
           <>
             <Link
@@ -28,7 +49,7 @@ const Header = () => {
               className={`${styles.header__btn} nav__link ${
                 isActive("/account") ? "active" : ""
               }`}
-              aria-label="Перейти в личный кабинет"
+              aria-label={t("header.account")}
             >
               {capitalizeFirstLetter(userName)}
             </Link>
@@ -37,7 +58,7 @@ const Header = () => {
               className={`${styles.header__btn} nav__link_small ${
                 isActive("/account") ? "active" : ""
               }`}
-              aria-label="Перейти в личный кабинет"
+              aria-label={t("header.account")}
             >
               <UserLogo />
             </Link>
@@ -47,14 +68,14 @@ const Header = () => {
             <button
               className={`${styles.header__btn} nav__link`}
               onClick={showModal}
-              aria-label="Открыть окно авторизации"
+              aria-label={t("header.openAuth")}
             >
-              Войти
+              {t("common.login")}
             </button>
             <button
               className={`${styles.header__btn} nav__link_small`}
               onClick={showModal}
-              aria-label="Открыть окно авторизации"
+              aria-label={t("header.openAuth")}
             >
               <UserLogo />
             </button>

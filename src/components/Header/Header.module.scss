@@ -14,10 +14,39 @@
   margin-left: 80px;
   border: none;
   background-color: transparent;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.header__lang {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-left: 40px;
+}
+
+.header__lang_btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: $white;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header__lang_btn_active {
+  opacity: 1;
 }
 
 @media (max-width: 992px) {
   .header__btn {
+    margin-left: 20px;
+  }
+
+  .header__lang {
     margin-left: 20px;
   }
 }
@@ -33,6 +62,10 @@
   }
 
   .header__btn {
+    margin: 0;
+  }
+
+  .header__lang {
     margin: 0;
   }
 }

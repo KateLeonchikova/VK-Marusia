@@ -3,6 +3,7 @@ import ReactModal from "react-modal";
 import ReactPlayer from "react-player";
 import { Controls } from "./Controls/Controls";
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 interface TrailerModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ export const TrailerModal = ({
   trailerUrl,
   onClose,
 }: TrailerModalProps) => {
+  const { t } = useTranslation();
   const [isPlay, setIsPlay] = useState(true);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export const TrailerModal = ({
         </div>
       ) : (
         <div className={styles.trailer__wrapper}>
-          <div>Видео недоступно :(</div>
+          <div>{t("movie.videoUnavailable")}</div>
         </div>
       )}
 
@@ -69,7 +71,7 @@ export const TrailerModal = ({
         <button
           className={styles.trailer__close}
           onClick={onClose}
-          aria-label="Закрыть просмотр трейлера"
+          aria-label={t("movie.closeTrailer")}
         >
           ×
         </button>

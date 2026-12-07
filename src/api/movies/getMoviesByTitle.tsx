@@ -1,5 +1,6 @@
 import { Movies } from "../../models";
 import { BASE_URL } from "../config";
+import i18n from "../../i18n";
 
 export const getMoviesByTitle = async (
   title: string,
@@ -12,7 +13,7 @@ export const getMoviesByTitle = async (
     );
 
     if (!response.ok) {
-      throw new Error(`Ошибка при загрузке: ${response.status}`);
+      throw new Error(i18n.t("api.loadFailed", { status: response.status }));
     }
 
     const data = await response.json();

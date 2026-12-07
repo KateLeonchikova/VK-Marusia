@@ -3,8 +3,10 @@ import Api from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
 import { Top10 } from "./Top10";
 import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
+import { useTranslation } from "react-i18next";
 
 export const FetchTop10 = () => {
+  const { t } = useTranslation();
   const top10Query = useQuery(
     {
       queryFn: () => Api.getTop10(),
@@ -16,7 +18,7 @@ export const FetchTop10 = () => {
     case "pending":
       return (
         <div className={styles.top10}>
-          <div className={styles.top10__loading}>Loading</div>
+          <div className={styles.top10__loading}>{t("common.loadingState")}</div>
         </div>
       );
 

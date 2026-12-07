@@ -1,4 +1,5 @@
 import { BASE_URL, defaultConfig } from "../config";
+import i18n from "../../i18n";
 
 export const addFavorites = async (id: number): Promise<void> => {
   try {
@@ -12,7 +13,9 @@ export const addFavorites = async (id: number): Promise<void> => {
     });
 
     if (!response.ok) {
-      throw new Error(`Ошибка при добавлении в избранное: ${response.status}`);
+      throw new Error(
+        i18n.t("api.addFavoriteFailed", { status: response.status })
+      );
     }
   } catch (error) {
     throw error;

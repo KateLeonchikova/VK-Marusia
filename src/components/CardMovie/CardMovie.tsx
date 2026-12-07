@@ -1,6 +1,7 @@
 import styles from "./CardMovie.module.scss";
 import { SingleMovie } from "../../models";
 import { usePreloadImages } from "../../hooks/usePreloadImages";
+import { useTranslation } from "react-i18next";
 
 interface CardMovieProps {
   data: SingleMovie;
@@ -9,6 +10,7 @@ interface CardMovieProps {
 }
 
 export const CardMovie = ({ data, index, account }: CardMovieProps) => {
+  const { t } = useTranslation();
   usePreloadImages(data.posterUrl);
 
   return (
@@ -33,7 +35,9 @@ export const CardMovie = ({ data, index, account }: CardMovieProps) => {
       ) : (
         <div className={styles["card__no-poster"]}>
           <p className={styles.card__title}>{data.title}</p>
-          <p className={styles["card__no-poster-text"]}>Постер недоступен</p>
+          <p className={styles["card__no-poster-text"]}>
+            {t("common.posterUnavailable")}
+          </p>
         </div>
       )}
     </div>

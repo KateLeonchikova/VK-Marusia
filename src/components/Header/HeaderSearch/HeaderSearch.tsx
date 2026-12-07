@@ -9,6 +9,7 @@ import { DropdownItem } from "../../DropdownItem/DropdownItem";
 import { Movies } from "../../../models";
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import ReactModal from "react-modal";
+import { useTranslation } from "react-i18next";
 
 ReactModal.setAppElement("#root");
 
@@ -25,13 +26,15 @@ const SearchResults = ({
   movies,
   onMovieClick,
 }: SearchResultsProps) => {
+  const { t } = useTranslation();
+
   return (
     <ul className={className}>
-      {isLoading && <li className={styles.search__loading}>Загрузка...</li>}
+      {isLoading && (
+        <li className={styles.search__loading}>{t("common.loading")}</li>
+      )}
       {!isLoading && movies.length === 0 && (
-        <li className={styles["search__no-results"]}>
-          По вашему запросу ничего не найдено :(
-        </li>
+        <li className={styles["search__no-results"]}>{t("header.searchEmpty")}</li>
       )}
       {!isLoading &&
         movies.map((movie) => (
@@ -39,7 +42,7 @@ const SearchResults = ({
             <Link
               to={`/movie/${movie.id}`}
               className="search__link"
-              aria-label={`Перейти к информации о фильме ${movie.title}`}
+              aria-label={t("common.goMovie", { title: movie.title })}
               onClick={onMovieClick}
             >
               <DropdownItem data={movie} />
@@ -51,6 +54,7 @@ const SearchResults = ({
 };
 
 export const HeaderSearch = React.memo(() => {
+  const { t } = useTranslation();
   const searchIcon = useMemo(() => <SearchIcon />, []);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -164,7 +168,7 @@ export const HeaderSearch = React.memo(() => {
 
       <Input
         value={searchParam}
-        placeholder="Поиск"
+        placeholder={t("header.search")}
         theme="dark"
         onChange={handleSearchChange}
         icon={searchIcon}
@@ -175,7 +179,7 @@ export const HeaderSearch = React.memo(() => {
           type="button"
           className={styles.search__close}
           onClick={handleClearSearch}
-          aria-label="Очистить поиск"
+          aria-label={t("header.clearSearch")}
         >
           <CloseIcon />
         </button>
@@ -201,7 +205,7 @@ export const HeaderSearch = React.memo(() => {
         <div className={styles["modal-search__content"]}>
           <Input
             value={searchParam}
-            placeholder="Поиск"
+            placeholder={t("header.search")}
             theme="dark"
             onChange={handleSearchChange}
             icon={searchIcon}
@@ -211,7 +215,7 @@ export const HeaderSearch = React.memo(() => {
             type="button"
             className={styles["modal-search__close"]}
             onClick={closeSearch}
-            aria-label="Закрыть поиск"
+            aria-label={t("header.closeSearch")}
           >
             <CloseIcon />
           </button>

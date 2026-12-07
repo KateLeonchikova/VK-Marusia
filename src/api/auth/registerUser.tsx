@@ -1,4 +1,5 @@
 import { BASE_URL, defaultConfig } from "../config";
+import i18n from "../../i18n";
 
 export const registerUser = async (
   email: string,
@@ -17,22 +18,20 @@ export const registerUser = async (
 
     if (!response.ok) {
       const errorDetails = await response.json();
-      let errorMessage = "Произошла ошибка при регистрации";
+      let errorMessage = i18n.t("auth.registerFailed");
 
       switch (response.status) {
         case 400:
-          errorMessage =
-            errorDetails?.message || "Некорректные данные. Проверьте форму.";
+          errorMessage = errorDetails?.message || i18n.t("auth.badForm");
           break;
         case 409:
-          errorMessage = "Такой пользователь уже существует.";
+          errorMessage = i18n.t("auth.userExists");
           break;
         case 500:
-          errorMessage = "Внутренняя ошибка сервера. Попробуйте позже.";
+          errorMessage = i18n.t("common.serverError");
           break;
         default:
-          errorMessage =
-            "Неизвестная ошибка. Пожалуйста, свяжитесь с поддержкой.";
+          errorMessage = i18n.t("common.unknownSupport");
       }
 
       throw new Error(errorMessage);

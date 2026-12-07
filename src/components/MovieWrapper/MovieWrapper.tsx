@@ -13,6 +13,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "../../api/queryClient";
 import { TrailerModal } from "../TrailerModal/TrailerModal";
 import { usePreloadImages } from "../../hooks/usePreloadImages";
+import { useTranslation } from "react-i18next";
 
 export interface MovieProps {
   movie: SingleMovie;
@@ -27,6 +28,7 @@ export const MovieWrapper = ({
   showRefreshButton = false,
   onRefreshClick,
 }: MovieProps) => {
+  const { t } = useTranslation();
   usePreloadImages(movie.backdropUrl);
   const navigate = useNavigate();
   const { userName, showModal } = useAuthModal();
@@ -93,17 +95,17 @@ export const MovieWrapper = ({
           }`}
         >
           <Button
-            text="Трейлер"
+            text={t("movie.trailer")}
             onClick={openTrailerModal}
-            aria-label="Перейти к просмотру трейлера"
+            aria-label={t("movie.trailerAria")}
           />
 
           {showDetailsButton && (
             <Button
-              text="О фильме"
+              text={t("common.aboutMovie")}
               type="grey"
               onClick={() => navigate(`/movie/${movie.id}`)}
-              aria-label="Перейти к подробной информации о фильме"
+              aria-label={t("movie.detailsAria")}
             />
           )}
 
@@ -111,7 +113,7 @@ export const MovieWrapper = ({
             icon={isFavorite ? <FavoriteFillIcon /> : <FavoriteIcon />}
             type="grey"
             onClick={onFavoriteClick}
-            aria-label="Добавить фильм в избранное"
+            aria-label={t("movie.favoriteAria")}
           />
 
           {showRefreshButton && onRefreshClick && (
@@ -119,7 +121,7 @@ export const MovieWrapper = ({
               icon={<RefreshIcon />}
               type="grey"
               onClick={onRefreshClick}
-              aria-label="Обновить случайный фильм"
+              aria-label={t("movie.refreshAria")}
             />
           )}
         </div>
@@ -131,7 +133,9 @@ export const MovieWrapper = ({
         ) : (
           <>
             <p className={styles.movie__title}>{movie.title}</p>
-            <p className={styles.movie__poster_descr}>Постер недоступен</p>
+            <p className={styles.movie__poster_descr}>
+              {t("common.posterUnavailable")}
+            </p>
           </>
         )}
       </div>

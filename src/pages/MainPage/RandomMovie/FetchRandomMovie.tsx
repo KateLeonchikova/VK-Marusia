@@ -3,8 +3,10 @@ import Api from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
 import { RandomMovie } from "./RandomMovie";
 import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
+import { useTranslation } from "react-i18next";
 
 export const FetchRandomMovie = () => {
+  const { t } = useTranslation();
   const randomMovieQuery = useQuery(
     {
       queryFn: () => Api.getRandomMovie(),
@@ -16,7 +18,9 @@ export const FetchRandomMovie = () => {
     case "pending":
       return (
         <div className={styles.random__movie}>
-          <div className={styles.random__movie_loading}>Loading</div>
+          <div className={styles.random__movie_loading}>
+            {t("common.loadingState")}
+          </div>
         </div>
       );
 

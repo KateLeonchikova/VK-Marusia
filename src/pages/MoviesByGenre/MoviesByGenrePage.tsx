@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { CardMovie } from "../../components/CardMovie/CardMovie";
 import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
 import { Button } from "../../components/Button/Button";
+import { useTranslation } from "react-i18next";
 
 const VISIBLE_STEP = 10;
 
@@ -15,6 +16,7 @@ interface MoviesProps {
 }
 
 export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
+  const { t } = useTranslation();
   const [movies, setMovies] = useState<Movies>(initialMovies);
   const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
   const [currentPage, setCurrentPage] = useState(1);
@@ -107,7 +109,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
         <Link
           to={`/movie/genres`}
           className={styles.genre__title}
-          aria-label="Перейти к странице со списком жанров"
+          aria-label={t("common.goGenres")}
         >
           {capitalizeFirstLetter(`${genre}`)}
         </Link>
@@ -117,7 +119,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
               <Link
                 to={`/movie/${movie.id}`}
                 className="movie__link"
-                aria-label={`Перейти к информации о фильме ${movie.title}`}
+                aria-label={t("common.goMovie", { title: movie.title })}
               >
                 {<CardMovie data={movie} />}
               </Link>
@@ -127,24 +129,24 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
 
         {(canRevealLocal || hasMoreMovies) && (
           <Button
-            text={isLoading ? "Загрузка..." : "Показать ещё"}
+            text={isLoading ? t("common.loading") : t("moviesByGenre.showMore")}
             onClick={handleShowMore}
             disabled={isLoading}
-            aria-label="Показать еще фильмы этого жанра"
+            aria-label={t("moviesByGenre.showMoreAria")}
           />
         )}
 
         {loadError && (
-          <p className={styles.genre__error}>Не удалось загрузить фильмы</p>
+          <p className={styles.genre__error}>{t("moviesByGenre.loadFailed")}</p>
         )}
 
         {showScrollUpButton && (
           <div className={styles.genre__btn_up}>
             <Button
-              text="Наверх"
+              text={t("moviesByGenre.toTop")}
               type="grey"
               onClick={handleScrollUp}
-              aria-label="Вернуться на верх страницы"
+              aria-label={t("moviesByGenre.toTopAria")}
             />
           </div>
         )}

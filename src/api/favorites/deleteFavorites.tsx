@@ -1,5 +1,6 @@
 import { User } from "../../models";
 import { BASE_URL, defaultConfig } from "../config";
+import i18n from "../../i18n";
 
 export const deleteFavorites = async (id: number): Promise<User> => {
   try {
@@ -12,7 +13,7 @@ export const deleteFavorites = async (id: number): Promise<User> => {
     });
 
     if (!response.ok) {
-      throw new Error(`Ошибка при удалении: ${response.status}`);
+      throw new Error(i18n.t("api.deleteFailed", { status: response.status }));
     }
 
     const data = await response.json();

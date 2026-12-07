@@ -1,4 +1,5 @@
 import { BASE_URL, defaultConfig } from "../config";
+import i18n from "../../i18n";
 
 export const loginUser = async (
   email: string,
@@ -16,25 +17,23 @@ export const loginUser = async (
 
     if (!response.ok) {
       const errorDetails = await response.json().catch(() => null);
-      let errorMessage = "Произошла ошибка при авторизации";
+      let errorMessage = i18n.t("auth.loginFailed");
 
       switch (response.status) {
         case 400:
-          errorMessage =
-            errorDetails?.message || "Неверные авторизационные данные";
+          errorMessage = errorDetails?.message || i18n.t("auth.badCredentials");
           break;
         case 500:
-          errorMessage = "Внутренняя ошибка сервера. Попробуйте позже.";
+          errorMessage = i18n.t("common.serverError");
           break;
         default:
-          errorMessage =
-            "Неизвестная ошибка. Пожалуйста, свяжитесь с поддержкой.";
+          errorMessage = i18n.t("common.unknownSupport");
       }
 
       throw new Error(errorMessage);
     }
   } catch (error: any) {
     console.error("Ошибка авторизации:", error.message);
-    throw new Error(error.message || "Неизвестная ошибка авторизации.");
+    throw new Error(error.message || i18n.t("api.loginUnknown"));
   }
 };
