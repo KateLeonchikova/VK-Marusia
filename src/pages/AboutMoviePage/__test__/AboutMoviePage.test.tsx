@@ -25,6 +25,9 @@ const mockMovie: Partial<IMovie> = {
   title: "Inception",
   genres: ["drama"],
   language: "English",
+  originalTitle: "Inception",
+  countriesOfOrigin: ["United States", "United Kingdom"],
+  cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt"],
   budget: "160000000",
   revenue: "829895144",
   director: "Christopher Nolan",
@@ -37,6 +40,9 @@ const incompleteMockMovie: Partial<IMovie> = {
   title: "Unknown Movie",
   genres: ["drama"],
   language: "ru",
+  originalTitle: "",
+  countriesOfOrigin: [],
+  cast: [],
   budget: null,
   revenue: null,
   director: null,
@@ -69,6 +75,14 @@ describe("AboutMoviePage", () => {
     expect(screen.getByText("О фильме")).toBeInTheDocument();
     expect(screen.getByText("Язык оригинала")).toBeInTheDocument();
     expect(screen.getByText("English")).toBeInTheDocument();
+    expect(screen.getByText("Оригинальное название")).toBeInTheDocument();
+    expect(screen.getAllByText("Inception").length).toBeGreaterThan(0);
+    expect(screen.getByText("Страны")).toBeInTheDocument();
+    expect(screen.getByText("United States / United Kingdom")).toBeInTheDocument();
+    expect(screen.getByText("Актёры")).toBeInTheDocument();
+    expect(
+      screen.getByText("Leonardo DiCaprio / Joseph Gordon-Levitt")
+    ).toBeInTheDocument();
     expect(screen.getByText("Бюджет")).toBeInTheDocument();
     expect(screen.getByText("160 000 000 $")).toBeInTheDocument();
     expect(screen.getByText("Выручка")).toBeInTheDocument();
@@ -92,6 +106,7 @@ describe("AboutMoviePage", () => {
     const notAvailableTexts = [
       "не указан",
       "не указано",
+      "не указаны",
       "информация отсутствует",
     ];
 

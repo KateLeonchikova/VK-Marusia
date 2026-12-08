@@ -5,6 +5,7 @@ import Api from "../../api/api";
 import { SingleMovie } from "../../models";
 import { MovieWrapper } from "../../components/MovieWrapper/MovieWrapper";
 import { CardMovie } from "../../components/CardMovie/CardMovie";
+import { arrayToString } from "../../utils/arrayToString";
 import { formatNumber } from "../../utils/formatNumber";
 import { translateGenre } from "../../utils/translateGenre";
 import { useTranslation } from "react-i18next";
@@ -41,6 +42,21 @@ export const AboutMoviePage = ({ movie }: MovieProps) => {
           <span>{movie.language}</span>
         </li>
         <li className={styles.about__item}>
+          <span>{t("about.originalTitle")}</span>
+          <span>
+            {movie.originalTitle
+              ? movie.originalTitle
+              : t("about.originalTitleMissing")}
+          </span>
+        </li>
+        <li className={styles.about__item}>
+          <span>{t("about.countries")}</span>
+          <span>
+            {arrayToString(movie.countriesOfOrigin) ||
+              t("about.countriesMissing")}
+          </span>
+        </li>
+        <li className={styles.about__item}>
           <span>{t("about.budget")}</span>
           <span>
             {movie.budget
@@ -59,6 +75,10 @@ export const AboutMoviePage = ({ movie }: MovieProps) => {
         <li className={styles.about__item}>
           <span>{t("about.director")}</span>
           <span>{movie.director ? movie.director : t("about.directorMissing")}</span>
+        </li>
+        <li className={styles.about__item}>
+          <span>{t("about.cast")}</span>
+          <span>{arrayToString(movie.cast) || t("about.castMissing")}</span>
         </li>
         <li className={styles.about__item}>
           <span>{t("about.production")}</span>
