@@ -55,7 +55,7 @@ describe("MoviesByGenrePage", () => {
   });
 
   it("renders movie genre page correctly with initial movies", () => {
-    expect(screen.getByText("Action")).toBeInTheDocument();
+    expect(screen.getByText("Боевик")).toBeInTheDocument();
 
     const movieCards = screen.getAllByTestId("card-movie");
     expect(movieCards).toHaveLength(mockMovies.length);

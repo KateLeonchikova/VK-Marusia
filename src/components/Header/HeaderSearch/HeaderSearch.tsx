@@ -175,10 +175,12 @@ export const HeaderSearch = React.memo(() => {
 
   return (
     <div className={styles.search} ref={dropdownRef}>
-      <SearchBtnIcon
+      <button
         className={`${styles.search__icon} nav__link_small`}
         onClick={toggleSearch}
-      />
+      >
+        <SearchBtnIcon />
+      </button>
 
       <Input
         value={searchParam}

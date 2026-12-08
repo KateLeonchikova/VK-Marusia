@@ -4,7 +4,7 @@ import Api from "../../api/api";
 import { Movies } from "../../models";
 import { Link } from "react-router-dom";
 import { CardMovie } from "../../components/CardMovie/CardMovie";
-import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
+import { translateGenre } from "../../utils/translateGenre";
 import { Button } from "../../components/Button/Button";
 import { useTranslation } from "react-i18next";
 
@@ -111,7 +111,7 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
           className={styles.genre__title}
           aria-label={t("common.goGenres")}
         >
-          {capitalizeFirstLetter(`${genre}`)}
+          {translateGenre(genre, t)}
         </Link>
         <ul className={styles.genre__list}>
           {visibleMovies.map((movie) => (

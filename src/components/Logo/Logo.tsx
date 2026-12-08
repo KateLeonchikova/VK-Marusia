@@ -27,7 +27,9 @@ export const Logo = React.memo(({ textFillClass }: TProps) => {
         </span>
       ) : (
         <MarusiaIcon
-          className={`${styles.logo__text} ${styles[`${textFillClass}`]}`}
+          className={`${styles.logo__text} ${
+            textFillClass ? styles.logo__text_black : ""
+          }`}
         />
       )}
     </div>

@@ -1,7 +1,9 @@
 import styles from "./MovieInfo.module.scss";
 import { SingleMovie } from "../../models";
+import { useTranslation } from "react-i18next";
 import { arrayToString } from "../../utils/arrayToString";
 import { formatTime } from "../../utils/formatTime";
+import { translateGenre } from "../../utils/translateGenre";
 
 const style: { [key: string]: string } = styles;
 
@@ -11,6 +13,7 @@ interface MovieInfoInterface {
 }
 
 export const MovieInfo = ({ movie, size = "big" }: MovieInfoInterface) => {
+  const { t } = useTranslation();
   let rating = "";
 
   if (movie.tmdbRating <= 10 && movie.tmdbRating >= 8) {
@@ -34,7 +37,7 @@ export const MovieInfo = ({ movie, size = "big" }: MovieInfoInterface) => {
       </span>
       <span className={styles.movie__release}>{movie.releaseYear}</span>
       <span className={styles.movie__genres}>
-        {arrayToString(movie.genres)}
+        {arrayToString(movie.genres.map((genre) => translateGenre(genre, t)))}
       </span>
       <span
         className={styles.movie__runtime}

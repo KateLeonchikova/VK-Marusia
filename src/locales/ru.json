@@ -16,7 +16,7 @@
     "goHome": "Перейти на главную страницу",
     "goGenres": "Перейти к странице со списком жанров",
     "goMovie": "Перейти к информации о фильме {{title}}",
-    "goGenreMovies": "Перейти к {{genre}} фильмам",
+    "goGenreMovies": "Открыть фильмы жанра {{genre}}",
     "serverError": "Внутренняя ошибка сервера. Попробуйте позже.",
     "unknownSupport": "Неизвестная ошибка. Пожалуйста, свяжитесь с поддержкой.",
     "runtimeHours": "{{hours}}&nbsp;ч {{minutes}}&nbsp;мин",
@@ -37,7 +37,30 @@
     "telegram": "Посетить наш канал в Telegram"
   },
   "genres": {
-    "title": "Жанры фильмов"
+    "title": "Жанры фильмов",
+    "names": {
+      "action": "Боевик",
+      "adventure": "Приключения",
+      "animation": "Мультфильм",
+      "comedy": "Комедия",
+      "crime": "Криминал",
+      "documentary": "Документальный",
+      "drama": "Драма",
+      "family": "Семейный",
+      "fantasy": "Фэнтези",
+      "history": "История",
+      "horror": "Ужасы",
+      "music": "Музыка",
+      "mystery": "Детектив",
+      "romance": "Мелодрама",
+      "sci-fi": "Фантастика",
+      "scifi": "Фантастика",
+      "stand-up": "Стендап",
+      "thriller": "Триллер",
+      "tv-movie": "Телефильм",
+      "war": "Военный",
+      "western": "Вестерн"
+    }
   },
   "moviesByGenre": {
     "showMore": "Показать ещё",

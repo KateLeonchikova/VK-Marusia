@@ -3,6 +3,7 @@ import { Genres } from "../../models";
 import { CardGenre } from "../../components/CardGenre/CardGenre";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { translateGenre } from "../../utils/translateGenre";
 
 export interface GenresProps {
   genres: Genres;
@@ -21,7 +22,9 @@ export const GenresPage = ({ genres }: GenresProps) => {
               <Link
                 to={`/movie?genre=${genre}`}
                 className="movie__link"
-                aria-label={t("common.goGenreMovies", { genre })}
+                aria-label={t("common.goGenreMovies", {
+                  genre: translateGenre(genre, t),
+                })}
               >
                 <CardGenre data={genre} />
               </Link>

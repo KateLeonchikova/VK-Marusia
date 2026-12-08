@@ -16,7 +16,7 @@
     "goHome": "Go to the home page",
     "goGenres": "Go to the genres page",
     "goMovie": "Go to {{title}}",
-    "goGenreMovies": "Go to {{genre}} movies",
+    "goGenreMovies": "Browse the {{genre}} genre",
     "serverError": "Internal server error. Try again later.",
     "unknownSupport": "Unknown error. Please contact support.",
     "runtimeHours": "{{hours}}&nbsp;h {{minutes}}&nbsp;min",
@@ -37,7 +37,30 @@
     "telegram": "Visit our Telegram channel"
   },
   "genres": {
-    "title": "Movie genres"
+    "title": "Movie genres",
+    "names": {
+      "action": "Action",
+      "adventure": "Adventure",
+      "animation": "Animation",
+      "comedy": "Comedy",
+      "crime": "Crime",
+      "documentary": "Documentary",
+      "drama": "Drama",
+      "family": "Family",
+      "fantasy": "Fantasy",
+      "history": "History",
+      "horror": "Horror",
+      "music": "Music",
+      "mystery": "Mystery",
+      "romance": "Romance",
+      "sci-fi": "Sci-Fi",
+      "scifi": "Sci-Fi",
+      "stand-up": "Stand-up",
+      "thriller": "Thriller",
+      "tv-movie": "TV movie",
+      "war": "War",
+      "western": "Western"
+    }
   },
   "moviesByGenre": {
     "showMore": "Show more",
