@@ -91,7 +91,8 @@
     "favoriteAria": "Add movie to favorites",
     "refreshAria": "Show another random movie",
     "videoUnavailable": "Video unavailable :(",
-    "closeTrailer": "Close the trailer"
+    "closeTrailer": "Close the trailer",
+    "moreInGenre": "More {{genre}} movies"
   },
   "about": {
     "language": "Original language",

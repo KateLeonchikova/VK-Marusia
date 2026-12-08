@@ -1,8 +1,15 @@
 import styles from "./AboutMoviePage.module.scss";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import Api from "../../api/api";
 import { SingleMovie } from "../../models";
 import { MovieWrapper } from "../../components/MovieWrapper/MovieWrapper";
+import { CardMovie } from "../../components/CardMovie/CardMovie";
 import { formatNumber } from "../../utils/formatNumber";
+import { translateGenre } from "../../utils/translateGenre";
 import { useTranslation } from "react-i18next";
+
+const RELATED_COUNT = 5;
 
 export interface MovieProps {
   movie: SingleMovie;
@@ -10,6 +17,17 @@ export interface MovieProps {
 
 export const AboutMoviePage = ({ movie }: MovieProps) => {
   const { t } = useTranslation();
+  const genre = movie.genres[0];
+
+  const relatedQuery = useQuery({
+    queryKey: ["moviesByGenre", genre],
+    queryFn: () => Api.getMoviesByGenre(genre, 1),
+    enabled: !!genre,
+  });
+
+  const related = relatedQuery.data
+    ?.filter((item) => item.id !== movie.id)
+    .slice(0, RELATED_COUNT);
 
   return (
     <div className={`container ${styles.about__container}`}>
@@ -57,6 +75,26 @@ export const AboutMoviePage = ({ movie }: MovieProps) => {
           </span>
         </li>
       </ul>
+      {related && related.length > 0 && (
+        <section className={styles.about__related}>
+          <h2 className={styles.about__related_title}>
+            {t("movie.moreInGenre", { genre: translateGenre(genre, t) })}
+          </h2>
+          <ul className={styles.about__related_list}>
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link
+                  to={`/movie/${item.id}`}
+                  className="movie__link"
+                  aria-label={t("common.goMovie", { title: item.title })}
+                >
+                  <CardMovie data={item} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 };

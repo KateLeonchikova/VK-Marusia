@@ -91,7 +91,8 @@
     "favoriteAria": "Добавить фильм в избранное",
     "refreshAria": "Обновить случайный фильм",
     "videoUnavailable": "Видео недоступно :(",
-    "closeTrailer": "Закрыть просмотр трейлера"
+    "closeTrailer": "Закрыть просмотр трейлера",
+    "moreInGenre": "Ещё в жанре {{genre}}"
   },
   "about": {
     "language": "Язык оригинала",

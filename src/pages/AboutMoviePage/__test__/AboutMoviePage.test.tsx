@@ -12,9 +12,18 @@ jest.mock("react-router-dom", () => ({
   useParams: jest.fn(),
 }));
 
+jest.mock("../../../api/api", () => ({
+  __esModule: true,
+  default: {
+    getMoviesByGenre: jest.fn().mockResolvedValue([]),
+    fetchUser: jest.fn(),
+  },
+}));
+
 const mockMovie: Partial<IMovie> = {
   id: 1,
   title: "Inception",
+  genres: ["drama"],
   language: "English",
   budget: "160000000",
   revenue: "829895144",
@@ -26,6 +35,7 @@ const mockMovie: Partial<IMovie> = {
 const incompleteMockMovie: Partial<IMovie> = {
   id: 2,
   title: "Unknown Movie",
+  genres: ["drama"],
   language: "ru",
   budget: null,
   revenue: null,
