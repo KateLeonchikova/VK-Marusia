@@ -115,6 +115,9 @@
   "top10": {
     "title": "Top 10 movies"
   },
+  "recent": {
+    "title": "Recently viewed"
+  },
   "auth": {
     "register": "Sign up",
     "havePassword": "I already have a password",
