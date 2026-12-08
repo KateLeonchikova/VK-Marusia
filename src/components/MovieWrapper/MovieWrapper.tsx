@@ -86,7 +86,7 @@ export const MovieWrapper = ({
   return (
     <div className={styles.movie__container}>
       <div className={styles.movie__content}>
-        <MovieInfo movie={movie} />
+        <MovieInfo movie={movie} linkGenres />
         <h2 className={styles.movie__title}>{movie.title}</h2>
         <p className={styles.movie__plot}>{movie.plot}</p>
         <div
