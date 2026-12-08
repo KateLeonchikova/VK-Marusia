@@ -19,6 +19,8 @@ interface SimplifiedMovie {
   id: number;
   title: string;
   genres: string[];
+  tmdbRating: number;
+  releaseYear: number;
 }
 
 const mockMovies: SimplifiedMovie[] = [
@@ -26,11 +28,15 @@ const mockMovies: SimplifiedMovie[] = [
     id: 1,
     title: "Inception",
     genres: ["Action", "Sci-Fi"],
+    tmdbRating: 7,
+    releaseYear: 2010,
   },
   {
     id: 2,
     title: "The Dark Knight",
     genres: ["Action", "Crime"],
+    tmdbRating: 9,
+    releaseYear: 2008,
   },
 ];
 
@@ -71,5 +77,16 @@ describe("MoviesByGenrePage", () => {
       expect(showMoreButton).toHaveTextContent("Загрузка...")
     );
     await waitFor(() => expect(Api.getMoviesByGenre).toHaveBeenCalledTimes(1));
+  });
+
+  it("sorts loaded movies by rating", () => {
+    fireEvent.click(screen.getByText("По рейтингу"));
+
+    const titles = screen
+      .getAllByTestId("card-movie")
+      .map((card) => card.textContent);
+
+    expect(titles[0]).toBe("The Dark Knight");
+    expect(titles[1]).toBe("Inception");
   });
 });
