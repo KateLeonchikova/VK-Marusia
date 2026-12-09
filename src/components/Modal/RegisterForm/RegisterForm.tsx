@@ -10,7 +10,6 @@ import { Button } from "../../Button/Button";
 import { useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { queryClient } from "../../../api/queryClient";
 import { FormField } from "../FormField/FormField";
 
 type RegisterUserForm = {
@@ -73,7 +72,6 @@ export const RegisterForm = ({
       onSuccess() {
         setServerSuccess(t("auth.registerRedirect"));
         setServerError(null);
-        queryClient.invalidateQueries({ queryKey: ["users", "me"] });
         reset();
         handleRegistrationSuccess();
       },

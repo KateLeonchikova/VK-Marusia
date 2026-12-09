@@ -12,11 +12,7 @@ type TProps = {
 export const Input = React.memo(
   ({ value, placeholder, theme = "light", icon, onChange }: TProps) => {
     return (
-      <div
-        className={`input__wrapper ${styles.input__container} ${
-          styles[`input__container_${theme}`]
-        }`}
-      >
+      <div className={`input__wrapper ${styles.input__container}`}>
         {icon && <span className={styles.input__icon}>{icon}</span>}
         <input
           className={`${styles.input} ${styles[`input__${theme}`]}`}

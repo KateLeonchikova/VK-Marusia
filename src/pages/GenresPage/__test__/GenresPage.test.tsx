@@ -46,11 +46,18 @@ describe("GenresPage", () => {
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(mockGenres.length);
 
+    const labels: Record<string, string> = {
+      Action: "Боевик",
+      Drama: "Драма",
+      Comedy: "Комедия",
+      Thriller: "Триллер",
+    };
+
     mockGenres.forEach((genre, index) => {
       expect(links[index]).toHaveAttribute("href", `/movie?genre=${genre}`);
       expect(links[index]).toHaveAttribute(
         "aria-label",
-        `Перейти к ${genre} фильмам`
+        `Открыть фильмы жанра ${labels[genre]}`
       );
     });
   });

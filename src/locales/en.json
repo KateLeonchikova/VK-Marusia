@@ -16,7 +16,7 @@
     "goHome": "Go to the home page",
     "goGenres": "Go to the genres page",
     "goMovie": "Go to {{title}}",
-    "goGenreMovies": "Go to {{genre}} movies",
+    "goGenreMovies": "Browse the {{genre}} genre",
     "serverError": "Internal server error. Try again later.",
     "unknownSupport": "Unknown error. Please contact support.",
     "runtimeHours": "{{hours}}&nbsp;h {{minutes}}&nbsp;min",
@@ -37,14 +37,42 @@
     "telegram": "Visit our Telegram channel"
   },
   "genres": {
-    "title": "Movie genres"
+    "title": "Movie genres",
+    "names": {
+      "action": "Action",
+      "adventure": "Adventure",
+      "animation": "Animation",
+      "comedy": "Comedy",
+      "crime": "Crime",
+      "documentary": "Documentary",
+      "drama": "Drama",
+      "family": "Family",
+      "fantasy": "Fantasy",
+      "history": "History",
+      "horror": "Horror",
+      "music": "Music",
+      "mystery": "Mystery",
+      "romance": "Romance",
+      "sci-fi": "Sci-Fi",
+      "scifi": "Sci-Fi",
+      "stand-up": "Stand-up",
+      "thriller": "Thriller",
+      "tv-movie": "TV movie",
+      "war": "War",
+      "western": "Western"
+    }
   },
   "moviesByGenre": {
     "showMore": "Show more",
     "showMoreAria": "Show more movies in this genre",
     "loadFailed": "Couldn't load movies",
     "toTop": "Back to top",
-    "toTopAria": "Back to the top of the page"
+    "toTopAria": "Back to the top of the page",
+    "sort": {
+      "default": "Default",
+      "rating": "By rating",
+      "year": "By year"
+    }
   },
   "notFound": {
     "title": "Page not found"
@@ -68,22 +96,32 @@
     "favoriteAria": "Add movie to favorites",
     "refreshAria": "Show another random movie",
     "videoUnavailable": "Video unavailable :(",
-    "closeTrailer": "Close the trailer"
+    "closeTrailer": "Close the trailer",
+    "moreInGenre": "More {{genre}} movies"
   },
   "about": {
     "language": "Original language",
+    "originalTitle": "Original title",
+    "countries": "Countries",
     "budget": "Budget",
     "revenue": "Revenue",
     "director": "Director",
+    "cast": "Cast",
     "production": "Production",
     "awards": "Awards",
     "noData": "data unavailable",
+    "originalTitleMissing": "not specified",
+    "countriesMissing": "not specified",
     "directorMissing": "not specified",
+    "castMissing": "not specified",
     "productionMissing": "not specified",
     "awardsMissing": "no information"
   },
   "top10": {
     "title": "Top 10 movies"
+  },
+  "recent": {
+    "title": "Recently viewed"
   },
   "auth": {
     "register": "Sign up",

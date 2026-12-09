@@ -16,7 +16,7 @@
     "goHome": "Перейти на главную страницу",
     "goGenres": "Перейти к странице со списком жанров",
     "goMovie": "Перейти к информации о фильме {{title}}",
-    "goGenreMovies": "Перейти к {{genre}} фильмам",
+    "goGenreMovies": "Открыть фильмы жанра {{genre}}",
     "serverError": "Внутренняя ошибка сервера. Попробуйте позже.",
     "unknownSupport": "Неизвестная ошибка. Пожалуйста, свяжитесь с поддержкой.",
     "runtimeHours": "{{hours}}&nbsp;ч {{minutes}}&nbsp;мин",
@@ -37,14 +37,42 @@
     "telegram": "Посетить наш канал в Telegram"
   },
   "genres": {
-    "title": "Жанры фильмов"
+    "title": "Жанры фильмов",
+    "names": {
+      "action": "Боевик",
+      "adventure": "Приключения",
+      "animation": "Мультфильм",
+      "comedy": "Комедия",
+      "crime": "Криминал",
+      "documentary": "Документальный",
+      "drama": "Драма",
+      "family": "Семейный",
+      "fantasy": "Фэнтези",
+      "history": "История",
+      "horror": "Ужасы",
+      "music": "Музыка",
+      "mystery": "Детектив",
+      "romance": "Мелодрама",
+      "sci-fi": "Фантастика",
+      "scifi": "Фантастика",
+      "stand-up": "Стендап",
+      "thriller": "Триллер",
+      "tv-movie": "Телефильм",
+      "war": "Военный",
+      "western": "Вестерн"
+    }
   },
   "moviesByGenre": {
     "showMore": "Показать ещё",
     "showMoreAria": "Показать еще фильмы этого жанра",
     "loadFailed": "Не удалось загрузить фильмы",
     "toTop": "Наверх",
-    "toTopAria": "Вернуться на верх страницы"
+    "toTopAria": "Вернуться на верх страницы",
+    "sort": {
+      "default": "По умолчанию",
+      "rating": "По рейтингу",
+      "year": "По году"
+    }
   },
   "notFound": {
     "title": "Страница не найдена"
@@ -68,22 +96,32 @@
     "favoriteAria": "Добавить фильм в избранное",
     "refreshAria": "Обновить случайный фильм",
     "videoUnavailable": "Видео недоступно :(",
-    "closeTrailer": "Закрыть просмотр трейлера"
+    "closeTrailer": "Закрыть просмотр трейлера",
+    "moreInGenre": "Ещё в жанре {{genre}}"
   },
   "about": {
     "language": "Язык оригинала",
+    "originalTitle": "Оригинальное название",
+    "countries": "Страны",
     "budget": "Бюджет",
     "revenue": "Выручка",
     "director": "Режиссёр",
+    "cast": "Актёры",
     "production": "Продакшен",
     "awards": "Награды",
     "noData": "данные не доступны",
+    "originalTitleMissing": "не указано",
+    "countriesMissing": "не указаны",
     "directorMissing": "не указан",
+    "castMissing": "не указаны",
     "productionMissing": "не указано",
     "awardsMissing": "информация отсутствует"
   },
   "top10": {
     "title": "Топ 10 фильмов"
+  },
+  "recent": {
+    "title": "Недавно просмотренные"
   },
   "auth": {
     "register": "Регистрация",

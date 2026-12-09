@@ -4,11 +4,14 @@ import Api from "../../api/api";
 import { Movies } from "../../models";
 import { Link } from "react-router-dom";
 import { CardMovie } from "../../components/CardMovie/CardMovie";
-import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
+import { translateGenre } from "../../utils/translateGenre";
 import { Button } from "../../components/Button/Button";
 import { useTranslation } from "react-i18next";
 
 const VISIBLE_STEP = 10;
+const SORTS = ["default", "rating", "year"] as const;
+
+type Sort = (typeof SORTS)[number];
 
 interface MoviesProps {
   initialMovies: Movies;
@@ -18,6 +21,7 @@ interface MoviesProps {
 export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
   const { t } = useTranslation();
   const [movies, setMovies] = useState<Movies>(initialMovies);
+  const [sort, setSort] = useState<Sort>("default");
   const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -26,7 +30,15 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
   const [showScrollUpButton, setShowScrollUpButton] = useState(false);
   const pendingScroll = useRef(false);
 
-  const visibleMovies = movies.slice(0, visibleCount);
+  const orderedMovies =
+    sort === "default"
+      ? movies
+      : [...movies].sort((a, b) =>
+          sort === "rating"
+            ? b.tmdbRating - a.tmdbRating
+            : b.releaseYear - a.releaseYear
+        );
+  const visibleMovies = orderedMovies.slice(0, visibleCount);
   const canRevealLocal = visibleCount < movies.length;
 
   const handleShowMore = async () => {
@@ -111,8 +123,21 @@ export const MoviesByGenrePage = ({ initialMovies, genre }: MoviesProps) => {
           className={styles.genre__title}
           aria-label={t("common.goGenres")}
         >
-          {capitalizeFirstLetter(`${genre}`)}
+          {translateGenre(genre, t)}
         </Link>
+        <div className={styles.genre__sort}>
+          {SORTS.map((item) => (
+            <button
+              key={item}
+              className={`${styles.genre__sort_btn} ${
+                sort === item ? styles.genre__sort_btn_active : ""
+              }`}
+              onClick={() => setSort(item)}
+            >
+              {t(`moviesByGenre.sort.${item}`)}
+            </button>
+          ))}
+        </div>
         <ul className={styles.genre__list}>
           {visibleMovies.map((movie) => (
             <li key={movie.id}>

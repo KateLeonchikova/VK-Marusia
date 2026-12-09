@@ -1,6 +1,7 @@
 import styles from "./CardGenre.module.scss";
 import { useEffect, useState } from "react";
-import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
+import { useTranslation } from "react-i18next";
+import { translateGenre } from "../../utils/translateGenre";
 import { usePreloadImages } from "../../hooks/usePreloadImages";
 import { useLazyLoadBackgroundImage } from "../../hooks/useLazyLoadBackgroundImage";
 
@@ -9,6 +10,7 @@ interface CardGenreProps {
 }
 
 export const CardGenre = ({ data }: CardGenreProps) => {
+  const { t } = useTranslation();
   const [backgroundImage, setBackgroundImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export const CardGenre = ({ data }: CardGenreProps) => {
       }}
     >
       <div className={styles.card__text}>
-        {capitalizeFirstLetter(`${data}`)}
+        {translateGenre(data, t)}
       </div>
     </div>
   );

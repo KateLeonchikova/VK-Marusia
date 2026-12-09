@@ -1,0 +1,56 @@
+@use "../../../styles/variables" as *;
+
+.recent {
+  padding-top: 40px;
+  width: 100%;
+}
+
+.recent__title {
+  margin-bottom: 32px;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 120%;
+  color: $white;
+}
+
+.recent__content {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding-top: 20px;
+  padding-bottom: 40px;
+  width: calc(100% + 30px);
+  scrollbar-width: none;
+}
+
+.recent__list {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  margin: 0;
+  padding: 0 30px 0 0;
+  list-style: none;
+}
+
+@media (max-width: 768px) {
+  .recent {
+    padding-top: 32px;
+  }
+
+  .recent__title {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 133%;
+  }
+}
+
+@media (max-width: 576px) {
+  .recent__content {
+    width: calc(100% + 20px);
+  }
+
+  .recent__list {
+    gap: 24px;
+    padding-right: 20px;
+  }
+}
